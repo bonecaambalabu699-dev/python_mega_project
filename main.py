@@ -27,6 +27,7 @@ class junior_clg:
         self.id = id
         self.subject = sub_dict[self.stream]
         self.file_json()
+        self.display()
 
     # database junior college
     def file_json(self):
@@ -58,8 +59,9 @@ class junior_clg:
                 trys += 1
                 continue
             else:
-                print(f"\nName:-{self.name}\nStream:-{self.stream }\n{self.id}\nSubjects:-{self.subject}")
- 
+                exit(f"\nName:-{self.name}\nStream:-{self.stream }\n{self.id}\nSubjects:-{self.subject}")
+
+
 # UG class
 class ug_class(junior_clg):
     def __init__(self,name,year,course,id):
@@ -69,13 +71,15 @@ class ug_class(junior_clg):
         self.id = id
         self.subject = sub_dict[self.course]
         self.file_json()
+        self.display()
 
     # database of UG and PG
     def file_json(self):
         with open(path,'r') as f:
             file_data = json.load(f)
         if any(student["name"] == self.name or student['id'] == self.id for student in file_data["students"].values()):
-            print("Student exists")
+            exit("Student exists")
+
         else:
             student_no = "student" + str(file_data["stud_count"])
             file_data["stud_count"] += 1
@@ -99,7 +103,7 @@ class ug_class(junior_clg):
                 trys += 1
                 continue
             else:
-                print(f"\nName:- {self.name}\nCourse:- {self.course }\nYear:- {self.year}\nId:- {self.id}\nSubjects:- {self.subject}")
+                exit(f"\nName:- {self.name}\nCourse:- {self.course }\nYear:- {self.year}\nId:- {self.id}\nSubjects:- {self.subject}")
 
 # pg class
 class pg_class(ug_class):
@@ -113,7 +117,6 @@ def assigner(name,year,course,id,level):
         student_obj = pg_class(name,year,course,id)
     else:
         student_obj = ug_class(name,year,course,id)
-    student_obj.display()
 
 
 # junior class assigner
@@ -154,8 +157,6 @@ def jun_obj():
                     continue
             stud_class = std + " " + section
             student_no = junior_clg(name,stud_class,stream,id)
-            student_no.display()
-            print("admission successful")
         except ValueError as e:
             print("VALUE ERROR",e)
             continue
@@ -206,7 +207,7 @@ def pg_obj():
 # object creation
 with open(path,'r') as f:
     data = json.load(f)
-while (len(data["students"]) <= data["total_seats"]):
+while (len(data["students"]) < data["total_seats"]):
     try:
         while True:
             level_dict = {
