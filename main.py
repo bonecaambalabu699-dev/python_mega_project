@@ -52,13 +52,13 @@ class junior_clg:
     # display info junior college
     def display(self):
         trys = 1
-        while True:
+        while trys<=3:
             verification = input("enter your id:- ")
             if verification != self.id:
                 trys += 1
                 continue
-            if trys <= 3:
-                exit("TRYS EXCEEDED")
+            else:
+                print(f"\nName:-{self.name}\nStream:-{self.stream }\n{self.id}\nSubjects:-{self.subject}")
  
 # UG class
 class ug_class(junior_clg):
@@ -93,14 +93,13 @@ class ug_class(junior_clg):
     # display info UG and PG
     def display(self):
         trys = 1
-        while True:
+        while trys <=3 :
             verification = input("enter your id:- ")
             if verification != self.id:
                 trys += 1
                 continue
-            if trys <= 3:
-                exit("TRYS EXCEEDED")
-            print(f"\nName:-{self.name}\nStream:-{self.stream }\n{self.id}\nSubjects:-{self.subject}")
+            else:
+                print(f"\nName:- {self.name}\nCourse:- {self.course }\nYear:- {self.year}\nId:- {self.id}\nSubjects:- {self.subject}")
 
 # pg class
 class pg_class(ug_class):
